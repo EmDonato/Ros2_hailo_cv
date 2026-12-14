@@ -1,5 +1,5 @@
 ARG ROS_DISTRO=humble
-ARG HAILORT_VERSION=4.4.0
+ARG HAILORT_VERSION=4.20.0
 ARG USERNAME=cv
 ARG UID=1000
 ARG GID=1000
@@ -30,7 +30,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       libopencv-core4.5d \
       libopencv-imgproc4.5d \
       libopencv-imgcodecs4.5d \
-      libturbojpeg0 \
+      libturbojpeg \
     && rm -rf /var/lib/apt/lists/*
 
 
@@ -105,14 +105,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       cmake \
       pkg-config \
       libopencv-dev \
-      libturbojpeg0-dev \
+      libturbojpeg-dev \
       python3-colcon-common-extensions \
       python3-rosdep \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /ws
 
-COPY src/ src/
+COPY computer_vision/ computer_vision/
 
 RUN source /opt/ros/${ROS_DISTRO}/setup.bash && \
     colcon build \
