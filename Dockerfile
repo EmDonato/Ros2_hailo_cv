@@ -26,6 +26,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       python3 \
       python3-pip \
       ros-${ROS_DISTRO}-rmw-cyclonedds-cpp \
+      ros-${ROS_DISTRO}-ros2-pulse \
       ros-${ROS_DISTRO}-cv-bridge \
       libopencv-core4.5d \
       libopencv-imgproc4.5d \
